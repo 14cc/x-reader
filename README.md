@@ -74,6 +74,7 @@ cp .env.example .env      # 填 X_CLIENT_ID / X_CLIENT_SECRET / OPENROUTER_API_K
 
 | 文档 | 内容 |
 |---|---|
+| [AGENTS.md](AGENTS.md) | 给 AI 助手看的部署步骤：把仓库链接交给 Claude Code、Codex 等，它会按顺序部署，遇到要你本人操作的步骤会停下来 |
 | [docs/setup.md](docs/setup.md) | X API 和 OpenRouter 的接入，本地运行，服务器部署（systemd + Caddy），常用命令，排错 |
 | [docs/cost.md](docs/cost.md) | 每一项费用怎么算，一个真实账号的实际账单，怎么省钱 |
 | [docs/roadmap.md](docs/roadmap.md) | 后续可以加的功能：Telegram / 邮件日报、复盘提醒、导出到笔记软件等 |

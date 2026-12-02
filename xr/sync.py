@@ -149,7 +149,11 @@ class Syncer:
         if not me:
             raise XError(401, "还没有连接 X 账号")
         first = self.store.get("first_sync_done") != "1"
+        if first and not max_posts:            # 第一次同步可以限制条数，控制费用；更早的以后用 xr.backfill 补
+            max_posts = int(self.env.get("FIRST_SYNC_MAX") or 0) or None
         size = PAGE if first or full else 5
+        if max_posts:
+            size = min(size, max_posts)
         token, collected, pages, seen = None, [], 0, 0
         older, hit_known = [], False      # older：排在已有收藏后面的（更早收藏的），补拉时才会有
         while True:
@@ -176,7 +180,7 @@ class Syncer:
             token = (body.get("meta") or {}).get("next_token")
             if not token or pages >= 60:
                 break
-            size = PAGE
+            size = min(PAGE, max_posts - seen) if max_posts else PAGE
         now = int(time.time())
         for p in collected + older:
             await self._download_media(p)

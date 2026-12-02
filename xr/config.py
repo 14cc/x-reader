@@ -13,7 +13,7 @@ ENV_FILE = BASE / ".env"
 TAGS_FILE = BASE / "tags.json"
 
 ENV_KEYS = ("X_CLIENT_ID", "X_CLIENT_SECRET", "OPENROUTER_API_KEY", "MODEL_TAG", "BIND", "PORT",
-            "PUBLIC_URL", "SYNC_MINUTES", "APP_USER", "APP_PASSWORD")
+            "PUBLIC_URL", "SYNC_MINUTES", "FIRST_SYNC_MAX", "APP_USER", "APP_PASSWORD")
 
 DEFAULTS = {
     "MODEL_TAG": "anthropic/claude-haiku-5.5",

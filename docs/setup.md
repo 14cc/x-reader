@@ -83,7 +83,11 @@ PUBLIC_URL=http://localhost:8092    # 必须和 X App 里的回调地址对应
 ./venv/bin/python -m xr.main
 ```
 
+密钥也可以用 `./venv/bin/python -m xr.setenv X_CLIENT_SECRET` 写入（输入时不显示，不进 shell 历史）。
+
 打开 <http://localhost:8092>，点「连接 X 账号」，在 X 页面上点同意。回到网页后，程序会自动开始第一次同步。
+
+第一次同步默认会拉下 X 给的全部收藏，最多 800 条，大约 $1 / 100 条。想先少拉一点，就在连接之前在 `.env` 里设 `FIRST_SYNC_MAX=200`。
 
 - 第一次同步会把 X 给的收藏都拉下来。
 - 下载图片、抓外链、AI 分类和翻译在后台陆续进行，几百条大概要十几分钟。
@@ -181,6 +185,7 @@ cp deploy.env.example deploy.env    # 填 DEPLOY_HOST（ssh 别名或 user@host�
 | `BIND` / `PORT` | `127.0.0.1` / `8092` | 监听地址 |
 | `PUBLIC_URL` | `http://localhost:8092` | 对外地址，X 登录回调用它拼出来 |
 | `SYNC_MINUTES` | `15` | 多少分钟检查一次新收藏（最少 5） |
+| `FIRST_SYNC_MAX` | 全部（最多 800） | 第一次同步最多拉多少条，用来控制首次费用；更早的以后用 `xr.backfill` 补 |
 | `APP_USER` / `APP_PASSWORD` | `admin` / — | 内置登录，留空就不启用 |
 
 ## 常用命令
