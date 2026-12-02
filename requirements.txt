@@ -1,0 +1,2 @@
+aiohttp>=3.9
+trafilatura>=1.12

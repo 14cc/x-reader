@@ -1,0 +1,15 @@
+[Unit]
+Description=X Reader - X 收藏夹同步 + 本地阅读
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/x-reader
+ExecStart=/opt/x-reader/venv/bin/python -m xr.main
+Restart=always
+RestartSec=20
+Environment=PYTHONUNBUFFERED=1
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
