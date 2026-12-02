@@ -61,7 +61,7 @@ AI 会给每条收藏起标题、写摘要、分好细类，外文内容自动�
 ## 快速开始
 
 ```bash
-git clone https://github.com/<你的用户名>/x-reader.git
+git clone https://github.com/14cc/x-reader.git
 cd x-reader
 python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 cp .env.example .env      # 填 X_CLIENT_ID / X_CLIENT_SECRET / OPENROUTER_API_KEY

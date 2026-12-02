@@ -61,7 +61,7 @@ x-reader 用的是 X 官方 API v2 和 OAuth 2.0 用户授权（PKCE）。读收
 ## 3. 本地运行
 
 ```bash
-git clone https://github.com/<你的用户名>/x-reader.git
+git clone https://github.com/14cc/x-reader.git
 cd x-reader
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
@@ -112,7 +112,7 @@ XR_DATA=/tmp/xr-test XR_DEV_NOSYNC=1 X_CLIENT_ID=dev ./venv/bin/python -m xr.mai
 ### 4.1 装代码和依赖
 
 ```bash
-git clone https://github.com/<你的用户名>/x-reader.git /opt/x-reader
+git clone https://github.com/14cc/x-reader.git /opt/x-reader
 cd /opt/x-reader
 python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 cp .env.example .env && chmod 600 .env
