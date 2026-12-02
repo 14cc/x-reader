@@ -38,7 +38,7 @@ now = int(time.time())
 for i, raw in enumerate(reversed(body["data"])):
     p = normalize(raw, body["includes"])
     p["first_seen"] = now - (len(body["data"]) - i) * 3600
-    p["status"] = "todo" if p["created_at"] >= "2026-12-01T16:00:00" else "history"
+    p["status"] = "todo" if p["created_at"] >= "2026-12-01T16:00:00" else "done"
     s.insert_post(p)
 s.commit()
 for uid, un, nm in (("11", "chain_dev", "链上开发者"), ("12", "trade_notes", "Trade Notes"), ("13", "someone", "Someone")):
